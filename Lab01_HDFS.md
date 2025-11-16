@@ -68,18 +68,20 @@ Estas reglas permiten acceder correctamente a:
 mkdir -p ~/mis_datasets
 hdfs dfs -get /user/hadoop/datasets/gutenberg-small/*.txt ~/mis_datasets/
 ls -l ~/mis_datasets
-
+```
 
 Subida de archivos a HDFS (opcional si se trabajaba localmente primero):
 
+```bash
 hdfs dfs -put ~/mis_datasets/*.txt /user/hadoop/datasets/
-
+```
 
 Verificación de archivos en HDFS:
 
+```bash
 hdfs dfs -ls /user/hadoop/datasets/
 hdfs dfs -cat /user/hadoop/datasets/<archivo>.txt | head
-
+```
 
 Acceso a Hue y visualización de archivos en HDFS a través de:
 
