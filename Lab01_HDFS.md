@@ -85,7 +85,7 @@ hdfs dfs -cat /user/hadoop/datasets/<archivo>.txt | head
 
 Acceso a Hue y visualización de archivos en HDFS a través de:
 
-[(http://ec2-54-166-160-61.compute-1.amazonaws.com:8888/)]
+(http://ec2-54-166-160-61.compute-1.amazonaws.com:8888/)
 
 Se confirmó que todos los archivos se visualizaron correctamente y que el sistema de archivos estaba operativo.
 
