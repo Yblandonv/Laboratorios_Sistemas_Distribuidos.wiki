@@ -3,9 +3,14 @@
 **ST0263 – Tópicos Especiales en Telemática**
 
 **Laboratorio 04 – Análisis y Procesamiento de Datos COVID-19**
+
 **Profesor:** Edwin Nelson Montoya Munera
+
 **Autor:** Yasir Enrique Blandon Varela
+
 **GitHub:** [Yblandonv](https://github.com/Yblandonv)
+
+---
 
 ## 1. Ejecución de notebooks previos
 
