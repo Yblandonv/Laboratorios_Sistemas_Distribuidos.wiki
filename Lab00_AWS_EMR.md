@@ -145,23 +145,7 @@ digits = datasets.load_digits()
 
 ```
 
-## 6. Archivos incluidos en esta carpeta
-
-```text
-lab00-aws-emr/
-│
-├── lab00-emr.ipynb       ← Notebook ejecutado con todas las pruebas
-├── pruebas.ipynb         ← (opcional) notebook adicional de verificación
-├── evidencias/
-│     ├── hue.png
-│     ├── jupyterhub.png
-│     ├── zeppelin.png
-│     └── spark-ui.png
-└── README.md             ← Este archivo
-```
-
-
-## 7. Conclusiones
+## 6. Conclusiones
 
 Se creó exitosamente un clúster EMR funcional en AWS Academy.
 
