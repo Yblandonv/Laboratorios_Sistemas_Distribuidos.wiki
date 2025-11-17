@@ -111,36 +111,43 @@ Una vez instalado el entorno y las librerías, se realizaron pruebas dentro de u
 ### Inicialización del contexto Spark
 
 ```python
+
 spark
 sc
+
+
 Resultados esperados:
 
-php-template
-Copiar código
 <pyspark.sql.session.SparkSession ...>
+
 <SparkContext master=yarn appName=pyspark-shell>
+
 ✔ Prueba con pandas
-python
-Copiar código
+
 import pandas as pd
+
 df = pd.DataFrame({...})
+
 print(df)
+
+
 ✔ Prueba con matplotlib
+
 Generación de un gráfico sencillo.
 
 ✔ Prueba con scikit-learn
-python
-Copiar código
+
 from sklearn import datasets
+
 iris = datasets.load_iris()
+
 digits = datasets.load_digits()
-Salidas correctas.
+
 ```
 
 ## 6. Archivos incluidos en esta carpeta
 
-mathematica
-Copiar código
+```text
 lab00-aws-emr/
 │
 ├── lab00-emr.ipynb       ← Notebook ejecutado con todas las pruebas
@@ -151,6 +158,7 @@ lab00-aws-emr/
 │     ├── zeppelin.png
 │     └── spark-ui.png
 └── README.md             ← Este archivo
+```
 
 
 ## 7. Conclusiones
