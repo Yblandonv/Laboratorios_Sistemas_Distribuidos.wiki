@@ -1,7 +1,7 @@
-# README.md – Lab 03: Procesamiento de Datos en AWS EMR, HDFS, Hive y Spark
+# README.md – Lab 02 y 03: Procesamiento de Datos en AWS EMR, HDFS, Hive y Spark
 **ST0263 – Tópicos Especiales en Telemática**  
 
-**Laboratorio 03 – Procesamiento de Datos con EMR, HDFS, Hive y Spark**  
+**Laboratorio 02 y 03 – Procesamiento de Datos con EMR, HDFS, Hive y Spark**  
 **Profesor:** Edwin Nelson Montoya Munera  
 **Autor:** Yasir Enrique Blandon Varela  
 **GitHub:** [Yblandonv](https://github.com/Yblandonv)
@@ -10,7 +10,7 @@
 
 ## 1. Objetivo del laboratorio
 
-El propósito del **Lab 03** es comprender y aplicar un flujo completo de **procesamiento de datos** utilizando **servicios AWS** y herramientas del ecosistema **Hadoop y Spark**. Se cubren dos áreas principales:
+El propósito del **Lab 02-3** es comprender y aplicar un flujo completo de **procesamiento de datos** utilizando **servicios AWS** y herramientas del ecosistema **Hadoop y Spark**. Se cubren dos áreas principales:
 
 - Procesamiento SQL sobre datos almacenados en **HDFS** usando **Hive** y gestionado desde **Hue**.  
 - Procesamiento distribuido con **Apache Spark (PySpark)**, con lectura desde HDFS y almacenamiento de resultados en **S3**.
