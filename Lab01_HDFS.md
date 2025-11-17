@@ -23,7 +23,8 @@ En este laboratorio se aprenden y validan los siguientes conceptos:
 
 El cluster se creó siguiendo la guía oficial proporcionada por el profesor y usando la versión previamente configurada de EMR.
 
-**Versión del cluster:**  
+**Versión del cluster:** 
+ 
 EMR Release: 7.10.0
 
 **Aplicaciones instaladas:**  
@@ -38,9 +39,11 @@ EMR Release: 7.10.0
 - Hype
 
 **Bootstrap Action:**  
+
 No fue necesario instalar librerías adicionales para este laboratorio, dado que el foco principal fue HDFS y Hue.
 
 **Configuración adicional:**  
+
 - Persistencia de archivos mediante bucket S3 para evitar pérdida de datos al finalizar el cluster.  
 - Configuración de claves SSH para acceso seguro al nodo master.  
 - Ajustes de seguridad y puertos habilitados para Hue y HDFS.
@@ -85,12 +88,14 @@ hdfs dfs -cat /user/hadoop/datasets/<archivo>.txt | head
 
 Acceso a Hue y visualización de archivos en HDFS a través de:
 
-(http://ec2-54-166-160-61.compute-1.amazonaws.com:8888/)
+```bash
+http://ec2-54-166-160-61.compute-1.amazonaws.com:8888/
+```
 
 Se confirmó que todos los archivos se visualizaron correctamente y que el sistema de archivos estaba operativo.
 
 
-5. Conclusiones
+## 5. Conclusiones
 
 Se logró subir, consultar y visualizar archivos en HDFS utilizando tanto la terminal SSH como la interfaz Hue.
 
@@ -100,6 +105,6 @@ Hue permitió una exploración gráfica intuitiva de los datos, complementando l
 
 El laboratorio proporcionó la base necesaria para los siguientes ejercicios de procesamiento y análisis de datos en Big Data.
 
-Laboratorio completado
+## Laboratorio completado
 
 El cluster funcionó correctamente, y todos los archivos fueron gestionados de manera segura dentro del entorno HDFS y Hue.
