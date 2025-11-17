@@ -1,1 +1,1 @@
-**Universidad EAFIT - Sistemas distribuidos (2025)**
+**© 2025 Laboratorios Big data | Sistemas distribuidos - Universidad EAFIT**
