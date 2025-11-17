@@ -1,32 +1,46 @@
-📘 Laboratorio 3 – Procesamiento de Datos en AWS EMR, HDFS, Hive y Spark
+# README.md – Lab 03: Procesamiento de Datos en AWS EMR, HDFS, Hive y Spark
+**ST0263 – Tópicos Especiales en Telemática**  
 
-Este laboratorio tiene como objetivo comprender y aplicar un flujo completo de procesamiento de datos utilizando servicios de AWS y herramientas del ecosistema Hadoop y Spark. El trabajo se divide en dos partes complementarias, que permiten cubrir tanto el procesamiento SQL sobre datos almacenados en HDFS como el procesamiento distribuido con Apache Spark almacenando resultados en S3.
+**Laboratorio 03 – Procesamiento de Datos con EMR, HDFS, Hive y Spark**  
+**Profesor:** Edwin Nelson Montoya Munera  
+**Autor:** Yasir Enrique Blandon Varela  
+**GitHub:** [Yblandonv](https://github.com/Yblandonv)
 
-🧩 Parte 1 – HDFS, Hive, Hue y EMR
-🎯 Objetivo
+---
 
-Cargar, consultar y procesar datos alojados en HDFS mediante Hive utilizando una instancia de Amazon EMR, gestionando todo desde la interfaz web Hue.
+## 1. Objetivo del laboratorio
 
-🗂️ 1. Estructura de Datos en HDFS
+El propósito del **Lab 03** es comprender y aplicar un flujo completo de **procesamiento de datos** utilizando **servicios AWS** y herramientas del ecosistema **Hadoop y Spark**. Se cubren dos áreas principales:
+
+- Procesamiento SQL sobre datos almacenados en **HDFS** usando **Hive** y gestionado desde **Hue**.  
+- Procesamiento distribuido con **Apache Spark (PySpark)**, con lectura desde HDFS y almacenamiento de resultados en **S3**.
+
+---
+
+## 2. Parte 1 – HDFS, Hive, Hue y EMR
+
+### 2.1. Objetivo
+Cargar, consultar y procesar datos alojados en HDFS mediante Hive, gestionando todo desde la interfaz web Hue.
+
+### 2.2. Estructura de Datos en HDFS
 
 Se cargan dos datasets dentro del directorio:
 
 /user/hadoop/datasets/onu/
 
-
 Cada dataset se aloja en una subcarpeta independiente:
 
-hdi/hdi-data.csv
+* hdi/hdi-data.csv
+* export/export-data.csv
 
-export/export-data.csv
+Esto permite crear **tablas externas** en Hive basadas en rutas específicas de HDFS.
 
-Esto permite crear tablas externas en Hive basadas en rutas específicas de HDFS.
+### 2.3. Creación de Tablas Externas en Hive
+Desde **Hue → Query Editors → Hive**:  
 
-📊 2. Creación de Tablas Externas en Hive
+**Tabla export**
 
-Desde Hue → Query Editors → Hive:
-
-Tabla export
+```sql
 CREATE EXTERNAL TABLE export(
     country STRING,
     export DOUBLE
@@ -34,8 +48,11 @@ CREATE EXTERNAL TABLE export(
 ROW FORMAT DELIMITED
 FIELDS TERMINATED BY ','
 LOCATION 'hdfs:///user/hadoop/datasets/onu/export/';
+```
 
-Tabla hdi
+**Tabla hdi**
+
+```sql
 CREATE EXTERNAL TABLE hdi(
     id BIGINT,
     country STRING,
@@ -50,26 +67,39 @@ CREATE EXTERNAL TABLE hdi(
 ROW FORMAT DELIMITED
 FIELDS TERMINATED BY ','
 LOCATION 'hdfs:///user/hadoop/datasets/onu/hdi/';
+```
 
-🔍 3. Consultas Básicas en Hive
+### 2.4. Consultas Básicas en Hive
+
+```sql
 SELECT * FROM export LIMIT 10;
 SELECT * FROM hdi LIMIT 10;
+```
 
-🔗 4. JOIN entre Tablas
+### 2.5. JOIN entre Tablas
+
+```sql
 SELECT h.country, h.hdi, e.export
 FROM hdi h
 JOIN export e
 ON h.country = e.country
 LIMIT 20;
+```
 
-📝 5. WordCount en Hive
-Crear tabla destino:
+### 2.6. WordCount en Hive
+
+**Crear tabla destino**
+
+```sql
 CREATE TABLE wordcount (
     word STRING,
     count INT
 );
+```sql
 
-Procesamiento:
+**Procesamiento**
+
+```sql
 INSERT OVERWRITE TABLE wordcount
 SELECT word, COUNT(1)
 FROM (
@@ -77,21 +107,29 @@ FROM (
     FROM docs
 ) as w
 GROUP BY word;
+```sql
 
-🚀 Parte 2 – Apache Spark (PySpark) con EMR Notebook / Zeppelin / Jupyter
-🎯 Objetivo
+## 3. Parte 2 – Apache Spark (PySpark) con EMR Notebook / Zeppelin / Jupyter
 
-Ejecutar procesamiento distribuido con PySpark utilizando un JupyterHub o Zeppelin Notebook en EMR, consultando datos desde HDFS y guardando resultados en Amazon S3.
+### 3.1. Objetivo
+Ejecutar procesamiento distribuido con PySpark utilizando un Notebook en EMR, consultando datos desde HDFS y guardando resultados en Amazon S3.
 
-🗂️ 1. Lectura de Datos con PySpark desde HDFS
+### 3.2. Lectura de Datos con PySpark desde HDFS
+
+```python
+Copiar código
 df = spark.read.csv(
     'hdfs:///user/hadoop/datasets/onu/hdi/',
     inferSchema=True,
     header=True
 )
 df.show(10)
+```
 
-📑 2. Crear Vista Temporal y Consultar Datos
+### 3.3. Crear Vista Temporal y Consultar Datos
+
+```python
+Copiar código
 df.createOrReplaceTempView("hdi")
 
 dfsql = spark.sql("""
@@ -101,42 +139,38 @@ dfsql = spark.sql("""
 """)
 
 dfsql.show()
+```
 
-☁️ 3. Guardar Resultados en Amazon S3
+### 3.4. Guardar Resultados en Amazon S3
 
-Antes de ejecutar, verificar que el bucket exista:
+Verificar que el bucket exista:
 
+```bash
 s3://yasir-blandon-datalake/resultados-spark/
+```
 
-Código de escritura:
+**Código de escritura**
+
+```python
 write_uri = "s3://yasir-blandon-datalake/resultados-spark/df_csv"
 
 dfsql.coalesce(1) \
      .write.format("csv") \
      .option("header", "true") \
      .save(write_uri)
+```
+
+Los resultados se guardan como CSV en S3 con los países que tienen esperanza de vida > 80 años.
 
 
-Esto genera un archivo CSV en S3 con los países que tienen una esperanza de vida mayor a 80 años.
+## 4. Conclusiones del Laboratorio
 
-📦 4. Verificación en S3
+* Se aprendió a estructurar datos en HDFS y crear tablas externas en Hive.
 
-Los resultados deben aparecer dentro de:
+* Se ejecutaron consultas SQL avanzadas, incluyendo JOIN y funciones explode() para WordCount.
 
-yasir-blandon-datalake/
-    resultados-spark/
-        df_csv/
-            part-0000....csv
-            _SUCCESS
+* Se integró PySpark con HDFS para procesamiento distribuido.
 
-🧠 Conclusiones del Laboratorio
+* Se guardaron resultados procesados en Amazon S3 usando Spark.
 
-Se aprendió a estructurar datos en HDFS y crear tablas externas en Hive.
-
-Se ejecutaron consultas SQL avanzadas, incluyendo JOIN y funciones como explode() para WordCount.
-
-Se integró PySpark con HDFS para procesamiento distribuido real.
-
-Se guardaron resultados procesados en S3 usando el driver de Spark.
-
-Se comprobó cómo EMR, Hive, Hue y Spark trabajan juntos para conformar un flujo de procesamiento Big Data completo.
+* Se comprobó cómo EMR, Hive, Hue y Spark trabajan juntos para conformar un flujo completo de procesamiento Big Data.
