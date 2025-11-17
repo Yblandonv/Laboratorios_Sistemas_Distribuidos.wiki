@@ -135,6 +135,7 @@ from sklearn import datasets
 iris = datasets.load_iris()
 digits = datasets.load_digits()
 Salidas correctas.
+```
 
 ## 6. Archivos incluidos en esta carpeta
 
