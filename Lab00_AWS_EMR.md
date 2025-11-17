@@ -1,4 +1,4 @@
-# 📄 README.md – Lab 00: Configuración de AWS EMR
+# README.md – Lab 00: Configuración de AWS EMR
 **ST0263 – Tópicos Especiales en Telemática**
 
 **Laboratorio 00 – Configuración de Ambiente AWS EMR para Big Data**  
@@ -8,7 +8,7 @@
 
 ---
 
-## 🎯 1. Objetivo del laboratorio
+## 1. Objetivo del laboratorio
 
 El propósito del **Lab 00** es crear y configurar un entorno funcional de Big Data utilizando **Amazon EMR**, que servirá como base para los laboratorios posteriores del curso ST0263.
 
@@ -23,16 +23,17 @@ En este laboratorio se aprenden y validan los siguientes conceptos:
 
 ---
 
-## 🏗️ 2. Configuración del clúster EMR
+## 2. Configuración del clúster EMR
 
 El clúster se creó siguiendo la guía oficial entregada por el profesor y el documento:
 
 **Install-AWS-EMR-7.10.0.pdf**
 
-### ✔ Versión del clúster
+### Versión del clúster
 - EMR Release: 7.10.0
 
-### ✔ Aplicaciones instaladas
+### Aplicaciones instaladas
+
 - Hadoop
 - Spark
 - Hue 4.11.0
@@ -43,13 +44,13 @@ El clúster se creó siguiendo la guía oficial entregada por el profesor y el d
 - HCatalog
 - Hype
 
-### ✔ Bootstrap Action
+### Bootstrap Action
+
 Se usó el script:
 
+```bash
 s3://st0263-yasir-emr/install-my-jupyter-libraries.sh
-
-yaml
-Copiar código
+```
 
 Este script instaló las librerías:
 
@@ -59,14 +60,15 @@ Este script instaló las librerías:
 - scikit-learn
 - pandas
 
-### ✔ Configuración adicional
+### Configuración adicional
+
 - Bucket S3 usado para persistencia de JupyterHub y logs del clúster.
 - Configuración de claves SSH con el par de claves `vockey`.
 - Ajustes de seguridad en el nodo master.
 
 ---
 
-## 🔐 3. Reglas de seguridad (Security Groups)
+## 3. Reglas de seguridad (Security Groups)
 
 Se agregaron reglas para permitir acceso a las aplicaciones del clúster desde el navegador:
 
@@ -78,6 +80,7 @@ Se agregaron reglas para permitir acceso a las aplicaciones del clúster desde e
 | Zeppelin | 8890 | TCP personalizado | 0.0.0.0/0 |
 | Spark History Server | 18080 | TCP personalizado | 0.0.0.0/0 |
 
+
 Estas reglas permiten acceder correctamente a:
 
 - Hue
@@ -88,7 +91,7 @@ Estas reglas permiten acceder correctamente a:
 
 ---
 
-## 🌐 4. Validación de interfaces del clúster
+## 4. Validación de interfaces del clúster
 
 Se verificó el acceso a los siguientes servicios:
 
@@ -101,11 +104,12 @@ Todos los servicios funcionaron correctamente.
 
 ---
 
-## 📘 5. Ejecución de pruebas en JupyterHub
+## 5. Ejecución de pruebas en JupyterHub
 
 Una vez instalado el entorno y las librerías, se realizaron pruebas dentro de un Notebook `.ipynb` usando PySpark y Python.
 
-### ✔ Inicialización del contexto Spark
+### Inicialización del contexto Spark
+
 ```python
 spark
 sc
@@ -132,7 +136,8 @@ iris = datasets.load_iris()
 digits = datasets.load_digits()
 Salidas correctas.
 
-📝 6. Archivos incluidos en esta carpeta
+## 6. Archivos incluidos en esta carpeta
+
 mathematica
 Copiar código
 lab00-aws-emr/
@@ -145,7 +150,10 @@ lab00-aws-emr/
 │     ├── zeppelin.png
 │     └── spark-ui.png
 └── README.md             ← Este archivo
-📝 7. Conclusiones
+
+
+## 7. Conclusiones
+
 Se creó exitosamente un clúster EMR funcional en AWS Academy.
 
 Todas las herramientas necesarias para los laboratorios de Big Data fueron instaladas y probadas.
@@ -156,5 +164,7 @@ El ambiente quedó listo para iniciar el Laboratorio 01 – HDFS.
 
 Las evidencias fueron guardadas en un repositorio GitHub como lo solicita el curso.
 
-✔ Laboratorio completado
+
+## Laboratorio completado
+
 El clúster funciona correctamente y el entorno está completamente configurado para continuar con los siguientes laboratorios.
