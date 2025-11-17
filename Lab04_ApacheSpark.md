@@ -177,7 +177,7 @@ Se aplicó este método a todas las preguntas de negocio, tanto para DataFrames 
 
 * La ejecución de notebooks previos validó correctamente el entorno y los procedimientos de análisis distribuido.
 
-## 10. Estructura de archivos del laboratorio
+## 10. Estructura de archivos propuesta para el laboratorio
 
 ```text
 lab04-covid19/
@@ -197,7 +197,7 @@ lab04-covid19/
 ├── out/                            ← Resultados procesados
 │     ├── df_csv/
 │     └── df_parquet/
-└── README.md                        ← Documentación completa del laboratorio
+
 ```
 
 
