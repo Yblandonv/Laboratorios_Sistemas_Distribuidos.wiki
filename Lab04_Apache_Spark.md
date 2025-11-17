@@ -1,6 +1,7 @@
 # Laboratorio 4 - Procesamiento de Datos COVID-19 con PySpark
 
-## Descripción
+## Descripción 
+
 
 Este laboratorio tiene como objetivo aplicar técnicas de **procesamiento de datos masivos** utilizando **Apache Spark** y **PySpark**, trabajando con datasets de COVID-19 en Colombia. Se realiza el análisis tanto en **Google Colab** como en **AWS EMR / JupyterHub**, incluyendo procesamiento a nivel de **DataFrames** y **SparkSQL**, con almacenamiento de resultados en **CSV** y **Parquet**, tanto en **Google Drive** como en **AWS S3**.
 
