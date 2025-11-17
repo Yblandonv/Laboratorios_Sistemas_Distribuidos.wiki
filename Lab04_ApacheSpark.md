@@ -13,31 +13,29 @@ Antes de iniciar el análisis COVID-19, se ejecutaron todos los notebooks del di
 
 ### 1.1 Notebooks ejecutados
 
-Data_processing_using_PySpark.ipynb
+* Data_processing_using_PySpark.ipynb
 
-EMR con datos en AWS S3
+* EMR con datos en AWS S3
 
-Google Colab con datos en Google Drive
+* Google Colab con datos en Google Drive
 
-Google Colab con datos en AWS S3
+* Google Colab con datos en AWS S3
 
-spark_colab_ejercicios.ipynb
+* spark_colab_ejercicios.ipynb
 
-EMR con datos en AWS S3
+* EMR con datos en AWS S3
 
-Google Colab con datos en Google Drive
+* Google Colab con datos en Google Drive
 
-wordcount-spark.ipynb
+* wordcount-spark.ipynb
 
-EMR
+* wordcount-spark-colab.ipynb
 
-wordcount-spark-colab.ipynb
+* Google Colab
 
-Google Colab
+* wc-pyspark.py
 
-wc-pyspark.py
-
-Nodo master de EMR
+* Nodo master de EMR
 
 ### 1.2 Evidencia de ejecución
 
@@ -65,7 +63,7 @@ Casos_positivos_de_COVID-19_en_Colombia-1K.csv (1.000 registros)
 
 Casos_positivos_de_COVID-19_en_Colombia-100K.csv (100.000 registros)
 
-**Columnas relevantes del CSV:**
+### Columnas relevantes del CSV:
 
 fecha reporte web, ID de caso, Fecha de notificación, Nombre departamento, Nombre municipio, Edad, Unidad de medida de edad, Sexo, Tipo de contagio, Ubicación del caso, Estado, Recuperado, Pertenencia étnica, entre otras.
 
@@ -93,7 +91,7 @@ Lectura de CSV desde S3 en DataFrame covid.
 
 ## 5. Procesamiento básico de datos con DataFrames
 
-**Operaciones realizadas:**
+### Operaciones realizadas:
 
 Eliminación de columnas irrelevantes.
 
@@ -103,7 +101,7 @@ Filtrado de registros relevantes (por departamento, sexo, estado de caso, etc.).
 
 Agrupaciones y agregaciones para análisis categórico.
 
-**Ejemplos:**
+### Ejemplos:
 
 Filtrar casos por departamento
 df_filtrado = covid.filter(covid['Nombre departamento'] == 'Cundinamarca')
@@ -118,17 +116,17 @@ Se registró el DataFrame covid como vista temporal:
 covid.createOrReplaceTempView("covid")
 
 
-**Consultas realizadas:**
+### Consultas realizadas:
 
-Top 10 departamentos con más casos.
+* Top 10 departamentos con más casos.
 
-Top 10 ciudades con más casos.
+* Top 10 ciudades con más casos.
 
-Top 10 días con más casos.
+* Top 10 días con más casos.
 
-Distribución de casos por edades.
+* Distribución de casos por edades.
 
-Pregunta propia: número de casos por tipo de contagio.
+* Pregunta propia: número de casos por tipo de contagio.
 
 ## 7. Guardado de resultados
 
@@ -155,29 +153,29 @@ Se aplicó este método a todas las preguntas de negocio, tanto para DataFrames 
 
 ## 8. Resultados obtenidos
 
-10 departamentos con más casos de COVID-19.
+* 10 departamentos con más casos de COVID-19.
 
-10 ciudades con más casos de COVID-19.
+* 10 ciudades con más casos de COVID-19.
 
-10 días con más casos.
+* 10 días con más casos.
 
-Distribución de casos por edades.
+* Distribución de casos por edades.
 
-Casos por tipo de contagio (pregunta propia).
+* Casos por tipo de contagio (pregunta propia).
 
-Resultados disponibles en Google Drive y S3, en CSV y Parquet, organizados por subcarpeta y tipo de análisis.
+* Resultados disponibles en Google Drive y S3, en CSV y Parquet, organizados por subcarpeta y tipo de análisis.
 
 ## 9. Conclusiones
 
-PySpark permite procesar grandes volúmenes de datos de manera eficiente.
+* PySpark permite procesar grandes volúmenes de datos de manera eficiente.
 
-Combinación de DataFrames y SparkSQL facilita consultas programáticas y declarativas.
+* Combinación de DataFrames y SparkSQL facilita consultas programáticas y declarativas.
 
-El análisis permitió identificar patrones relevantes en la distribución de casos COVID-19 por departamento, ciudad, día y edad.
+* El análisis permitió identificar patrones relevantes en la distribución de casos COVID-19 por departamento, ciudad, día y edad.
 
-Almacenamiento en CSV y Parquet asegura compatibilidad y facilita análisis posteriores.
+* Almacenamiento en CSV y Parquet asegura compatibilidad y facilita análisis posteriores.
 
-La ejecución de notebooks previos validó correctamente el entorno y los procedimientos de análisis distribuido.
+* La ejecución de notebooks previos validó correctamente el entorno y los procedimientos de análisis distribuido.
 
 ## 10. Estructura de archivos del laboratorio
 
