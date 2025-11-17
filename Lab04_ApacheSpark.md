@@ -1,7 +1,7 @@
 # README.md – Lab 04: Procesamiento de Datos COVID-19 con PySpark
 **ST0263 – Tópicos Especiales en Telemática**
 
-**Laboratorio 00 – Configuración de Ambiente AWS EMR para Big Data**  
+**Laboratorio 04 – Configuración de Ambiente AWS EMR para Big Data**  
 **Profesor:** Edwin Nelson Montoya Munera  
 **Autor:** Yasir Enrique Blandon Varela  
 **GitHub:** [Yblandonv](https://github.com/Yblandonv)
